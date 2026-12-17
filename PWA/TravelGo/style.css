@@ -1,0 +1,52 @@
+body {
+  background: #f5f8f6;
+  color: #17352e;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #163e35;
+  text-decoration: none;
+}
+.brand img {
+  width: 40px;
+  border-radius: 10px;
+}
+.brand span {
+  color: #16856e;
+  margin-left: -7px;
+}
+.hero {
+  background: linear-gradient(120deg, #0d594d, #247e65);
+  color: #fff;
+  border-radius: 20px;
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.card {
+  border: 1px solid #dce9e2;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.flag {
+  height: 128px;
+  width: 100%;
+  object-fit: contain;
+  background: #edf4f0;
+  padding: 12px;
+}
+.card-title {
+  font-weight: 750;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #bd7925;
+  outline-offset: 3px;
+}

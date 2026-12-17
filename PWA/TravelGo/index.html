@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#135e51" />
+    <title>TravelGo | Ülkeleri keşfet</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header
+      class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+    >
+      <a class="brand" href="./"
+        ><img src="icons/icon-192.png" alt="" /> Travel<span>Go</span></a
+      >
+      <button id="install" class="btn btn-success" type="button">
+        ⬇ Masaüstüne yükle
+      </button>
+    </header>
+    <main class="container pb-4">
+      <p id="installInfo" class="small text-secondary" role="status" hidden></p>
+      <section class="hero p-4 p-md-5 mb-4">
+        <div id="connection" class="badge bg-light text-dark mb-3">
+          Bağlantı durumu
+        </div>
+        <h1>Dünya bir tık uzağında.</h1>
+        <p class="mb-0">Ülkeleri, başkentleri ve nüfus bilgilerini keşfet.</p>
+      </section>
+      <div class="row g-3 mb-3">
+        <div class="col-md-8">
+          <label for="search" class="form-label">Ülke ara</label>
+          <input
+            type="search"
+            id="search"
+            class="form-control"
+            placeholder="Örn. Japan veya Japonya"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="region" class="form-label">Bölge</label>
+          <select id="region" class="form-select">
+            <option value="">Tüm bölgeler</option>
+            <option value="Africa">Afrika</option>
+            <option value="Americas">Amerika</option>
+            <option value="Asia">Asya</option>
+            <option value="Europe">Avrupa</option>
+            <option value="Oceania">Okyanusya</option>
+            <option value="Polar">Kutup bölgeleri</option>
+          </select>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between gap-2 align-items-center mb-3">
+        <p id="status" class="mb-0 text-secondary" role="status">Yükleniyor…</p>
+        <button
+          id="refresh"
+          type="button"
+          class="btn btn-outline-success btn-sm"
+        >
+          Yenile
+        </button>
+      </div>
+      <div
+        id="cards"
+        class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"
+      ></div>
+      <button
+        id="more"
+        type="button"
+        class="btn btn-outline-success mt-4"
+        hidden
+      >
+        Daha fazla göster
+      </button>
+    </main>
+    <footer class="container py-3 border-top small text-secondary">
+      Veri:
+      <a href="https://www.apicountries.com/" target="_blank" rel="noopener"
+        >APICountries</a
+      >
+      · Eğitim amaçlı ülke ve bölge kataloğu.
+    </footer>
+  </body>
+</html>
