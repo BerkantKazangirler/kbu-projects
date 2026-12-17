@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141724" />
+    <title>CineGo | Film ve dizi keşfi</title>
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="border-bottom">
+      <div class="container py-3 d-flex flex-wrap align-items-center gap-3">
+        <a class="brand text-decoration-none" href="./">Cine<span>Go</span></a>
+        <nav class="d-flex gap-2 ms-auto" aria-label="Görünüm">
+          <button
+            id="discover"
+            class="btn btn-sm btn-light"
+            aria-pressed="true"
+          >
+            Keşfet
+          </button>
+          <button
+            id="favorites"
+            class="btn btn-sm btn-outline-light"
+            aria-pressed="false"
+          >
+            ♥ Favoriler <span id="count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="container py-4">
+      <section class="hero p-4 p-md-5 mb-4">
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <span id="connection" class="badge text-bg-success"
+            >Bağlantı kontrolü</span
+          >
+          <button id="install" class="btn btn-sm btn-outline-light" hidden>
+            Uygulamayı yükle
+          </button>
+        </div>
+        <h1>Bir sonraki hikâyeni keşfet.</h1>
+        <p class="mb-0 text-light-emphasis">
+          Dizileri ve seçili animasyon filmlerini keşfet, izlemek istediklerini
+          sakla.
+        </p>
+      </section>
+      <section aria-label="Arama ve filtreler" class="row g-2 mb-4">
+        <div class="col-12 col-md-6">
+          <label for="search" class="form-label">Başlık ara</label>
+          <input
+            id="search"
+            type="search"
+            class="form-control"
+            placeholder="Örn. Spirited Away"
+          />
+        </div>
+        <div class="col-6 col-md-3">
+          <label for="kind" class="form-label">İçerik türü</label>
+          <select id="kind" class="form-select">
+            <option value="all">Tümü</option>
+            <option value="Dizi">Diziler</option>
+            <option value="Film">Filmler</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label for="sort" class="form-label">Sıralama</label>
+          <select id="sort" class="form-select">
+            <option value="default">Katalog</option>
+            <option value="az">A–Z</option>
+            <option value="year">En yeni</option>
+          </select>
+        </div>
+      </section>
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <h2 id="heading" class="h4 mb-0">Keşfet</h2>
+        <button id="refresh" class="btn btn-sm btn-outline-secondary">
+          Yenile
+        </button>
+      </div>
+      <p
+        id="status"
+        role="status"
+        aria-live="polite"
+        class="text-body-secondary"
+      >
+        Veriler bekleniyor…
+      </p>
+      <div
+        id="cards"
+        class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3"
+      ></div>
+      <button
+        id="more"
+        class="btn btn-outline-light my-4 d-block mx-auto"
+        hidden
+      >
+        Daha fazla göster
+      </button>
+      <dialog id="detail" class="detail">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0" id="detail-title"></h2>
+          <form method="dialog">
+            <button class="btn btn-outline-light btn-sm" aria-label="Kapat">
+              Kapat ×
+            </button>
+          </form>
+        </div>
+        <img
+          id="detail-image"
+          class="detail-image"
+          src="icons/icon-192.png"
+          alt=""
+        />
+        <p id="detail-meta" class="text-body-secondary mt-3"></p>
+        <p id="detail-description"></p>
+        <a
+          id="detail-source"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-warning"
+          >Veri kaynağı</a
+        >
+      </dialog>
+    </main>
+    <footer class="container py-4 border-top small text-body-secondary">
+      Katalog:
+      <a href="https://www.tvmaze.com/" rel="noopener noreferrer">TVMaze</a> ·
+      <a href="https://ghibliapi.vercel.app/" rel="noopener noreferrer"
+        >Studio Ghibli API (topluluk projesi)</a
+      >. İzleme hizmeti değildir.
+    </footer>
+    <script src="app.js" defer></script>
+  </body>
+</html>

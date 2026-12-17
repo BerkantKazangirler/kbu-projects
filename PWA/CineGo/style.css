@@ -1,0 +1,75 @@
+:root {
+  --bs-body-bg: #141724;
+  --bs-body-color: #f5f4f9;
+  --bs-border-color: #35394b;
+  --accent: #f6ba69;
+}
+body {
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+.brand {
+  font-size: 1.65rem;
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  color: white;
+}
+.brand span {
+  color: var(--accent);
+}
+.hero {
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 85% 5%, #8d4e3e 0%, transparent 55%),
+    linear-gradient(115deg, #2e2548, #3b2d37);
+}
+.hero h1 {
+  max-width: 18ch;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.card {
+  background: #202433;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  background: #303548;
+}
+.card-title {
+  font-size: 1rem;
+  min-height: 2.5em;
+}
+.favorite-active {
+  background: var(--accent);
+  color: #191722;
+  border-color: var(--accent);
+}
+.detail {
+  width: min(92%, 620px);
+  max-height: 85vh;
+  background: #202433;
+  color: #fff;
+  border: 1px solid #4a4d60;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+.detail::backdrop {
+  background: #080912c9;
+}
+.detail-image {
+  width: min(100%, 220px);
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 0.7rem;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
